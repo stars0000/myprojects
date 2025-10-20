@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Quizapp.MainPage"
+             Title="Main Page">
+
+    <Grid RowDefinitions="100, Auto, Auto, Auto, Auto, Auto, *"
+          ColumnDefinitions=".75*, .25*"
+          Padding="10">
+
+        <Image Source="quiz.jpg" Grid.Row="0" Grid.ColumnSpan="2" BackgroundColor="White"/>
+
+        <!-- Name Entry -->
+        <Entry x:Name="fullname" 
+               Placeholder="Please enter your name" 
+               Grid.Row="1" 
+               Grid.ColumnSpan="2"
+               Margin="0,10"/>
+
+        <!-- Age Entry -->
+        <Entry x:Name="Age" 
+               Placeholder="Please enter your age" 
+               Grid.Row="2" 
+               Grid.ColumnSpan="2"
+               Margin="0,10"
+               Keyboard="Numeric"/>
+
+        <!-- Quiz Mode Selection -->
+        <Frame Grid.Row="3" 
+               Grid.ColumnSpan="2"
+               Margin="0,10"
+               Padding="15">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Select Quiz Mode:" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <RadioButton x:Name="NumberOfQuestionsRadio" 
+                            Content="Number of Questions"
+                            IsChecked="True"
+                            CheckedChanged="OnQuizModeChanged"/>
+
+                <RadioButton x:Name="TimerModeRadio" 
+                            Content="Timer Mode"
+                            CheckedChanged="OnQuizModeChanged"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Number of Questions Entry -->
+        <Frame x:Name="NumberOfQuestionsFrame" 
+               Grid.Row="4" 
+               Grid.ColumnSpan="2"
+               Margin="0,10"
+               Padding="15"
+               IsVisible="True">
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Text="Number of Questions:" 
+                       VerticalOptions="Center"
+                       FontSize="14"/>
+                <Entry x:Name="NumberOfQuestionsEntry" 
+                       Grid.Column="1"
+                       Placeholder="e.g., 5" 
+                       WidthRequest="80"
+                       HorizontalOptions="End"
+                       Keyboard="Numeric"/>
+            </Grid>
+        </Frame>
+
+        <!-- Timer Entry -->
+        <Frame x:Name="TimerFrame" 
+               Grid.Row="5" 
+               Grid.ColumnSpan="2"
+               Margin="0,10"
+               Padding="15"
+               IsVisible="False">
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Text="Timer (minutes):" 
+                       VerticalOptions="Center"
+                       FontSize="14"/>
+                <Entry x:Name="TimerEntry" 
+                       Grid.Column="1"
+                       Placeholder="e.g., 5" 
+                       WidthRequest="80"
+                       HorizontalOptions="End"
+                       Text="5"
+                       Keyboard="Numeric"/>
+            </Grid>
+        </Frame>
+
+        <!-- Submit Button -->
+        <Button x:Name="submit" 
+        Text="Start Quiz" 
+        Grid.Row="5" 
+        HorizontalOptions="Center" 
+        Margin="0,20" 
+        Clicked="OnStartQuizClicked"
+        BackgroundColor="#2196F3"
+        TextColor="White"
+        FontSize="16"
+        WidthRequest="200"
+        HeightRequest="50"/>
+    </Grid>
+</ContentPage>

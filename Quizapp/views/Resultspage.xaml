@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Quizapp.ResultsPage"
+             Title="Quiz Results">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20" VerticalOptions="Center">
+
+            <Label Text="Quiz Complete!"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="UserNameLabel"
+                   FontSize="24"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="ScoreLabel"
+                   FontSize="20"
+                   HorizontalOptions="Center"/>
+
+            <Button Text="Back to Home"
+                    Clicked="OnBackToHomeClicked"
+                    HorizontalOptions="Center"
+                    WidthRequest="200"
+                    BackgroundColor="LightBlue"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

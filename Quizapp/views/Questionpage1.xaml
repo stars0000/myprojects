@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Quizapp.Questionpage1"
+             Title="Quiz">
+
+    <Grid RowDefinitions="50, Auto, *"
+          ColumnDefinitions="*, *"
+          Padding="10">
+
+        <!-- Timer and Progress Display -->
+        <Label x:Name="TimerLabel"
+               Grid.Row="0" Grid.ColumnSpan="2"
+               Text="Loading..."
+               FontSize="16"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               TextColor="Red"/>
+
+        <!-- Question Text -->
+        <Label Grid.Row="1" Grid.ColumnSpan="2"
+               Text="{Binding CurrentQuestion.QuestionText}"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               Margin="0,10"/>
+
+        <!-- Answers - 2x2 Grid Layout -->
+        <Grid Grid.Row="2" Grid.ColumnSpan="2"
+              RowDefinitions="*, *"
+              ColumnDefinitions="*, *"
+              Padding="5">
+
+            <!-- Option 1 -->
+            <Button x:Name="Option1Button"
+                    Grid.Row="0" Grid.Column="0"
+                    Margin="5"
+                    Text="{Binding CurrentQuestion.Options[0]}"
+                    FontSize="16"
+                    BackgroundColor="LightBlue"
+                    TextColor="Black"
+                    Clicked="OnAnswerClicked"/>
+
+            <!-- Option 2 -->
+            <Button x:Name="Option2Button"
+                    Grid.Row="0" Grid.Column="1"
+                    Margin="5"
+                    Text="{Binding CurrentQuestion.Options[1]}"
+                    FontSize="16"
+                    BackgroundColor="LightGreen"
+                    TextColor="Black"
+                    Clicked="OnAnswerClicked"/>
+
+            <!-- Option 3 -->
+            <Button x:Name="Option3Button"
+                    Grid.Row="1" Grid.Column="0"
+                    Margin="5"
+                    Text="{Binding CurrentQuestion.Options[2]}"
+                    FontSize="16"
+                    BackgroundColor="LightYellow"
+                    TextColor="Black"
+                    Clicked="OnAnswerClicked"/>
+
+            <!-- Option 4 -->
+            <Button x:Name="Option4Button"
+                    Grid.Row="1" Grid.Column="1"
+                    Margin="5"
+                    Text="{Binding CurrentQuestion.Options[3]}"
+                    FontSize="16"
+                    BackgroundColor="LightPink"
+                    TextColor="Black"
+                    Clicked="OnAnswerClicked"/>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>
